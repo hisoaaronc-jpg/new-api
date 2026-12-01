@@ -95,97 +95,83 @@ For commercial licensing, please contact support@quantumnous.com
 }
 
 /*
- * ── Nanhai Data Port reskin — token values only (fork-local) ─────────
- * No component, layout or logic changes: this block and the `.dark`
- * block below only re-value the semantic tokens defined in this file.
- * Palette is shared 1:1 with the marketing site
- * (nanhai.aaronalphax.com): --bg #070604 / --gold #c9a227 /
- * --gold2 #e8cf7a / --text #f2ead8 / lines #2a2317 + #3a2f1a.
+ * ── Nanhai Data Port reskin — OpenRouter design language (fork-local) ──
+ * Token values only in this block and the `.dark` block below; layout
+ * changes live in the layout/auth/home components. The design language
+ * follows the layout conventions of a model-marketplace console:
+ * a pure neutral (Tailwind neutral) ramp with no brand hue on surfaces,
+ * hairline borders instead of shadows, small 0.5rem radius, near-black
+ * primary actions on light and near-white on dark, muted gray secondary
+ * text, and dense table/chart styling in stepped grays. The only color
+ * left in the system is functional: success / warning / destructive /
+ * info status hues, kept desaturated.
  *
- * Temperament — Singapore institutional (OCBC / UOB HQ register):
- * restrained, ordered, disciplined whitespace. Gold is an accent,
- * never a flood; no crypto-style gradients or neon. Accent washes
- * (color-mix of --primary into surfaces) are capped at 12–14%.
- * Radius is unified at 0.875rem (14px, the marketing site's radius)
- * for a squarer, more institutional corner. Density/spacing stays
- * governed by the existing theme-scale axis, untouched here.
- *
- * 命盘令牌映射 (element mapping — 癸水身强, 寒湿; 用神 火>土>木, 忌金水做面)
- *   土为体 (~60%, surfaces): dark #070604 bg / #0d0a06 sidebar /
- *     #12100b card / #171309 popover+secondary / #2a2317 border /
- *     #3a2f1a input / #a89c7d + #7d735c muted earth tones.
- *     Light: #faf7ef warm-paper canvas, #f2ead8 earth-tinted
- *     surfaces, #e6ddc6 warm hairlines, #ffffff cards (OCBC register).
- *   火为魂 (~25%, light & emphasis): warm gold #c9a227 (primary /
- *     ring / sidebar-primary / chart-1), bright gold #e8cf7a
- *     (chart-2, secondary + sidebar accent foregrounds — highlights
- *     only), ship red #c8102e (light destructive, chart-4,
- *     overview-accent-3) and its lit step #e5322d (dark destructive,
- *     kept >=4.5:1 on the near-black canvas). Red appears in single
- *     series / small areas only — the OCBC Red rule.
- *   木为气 (~10%, lines & life): #3ecf6e (the marketing site's green)
- *     confined to --success and chart-5. Never a surface.
- *   金水 (<=5%, hairlines / info layer only): no silver-white or
- *     cold-blue surfaces anywhere. Foreground is warm ivory #f2ead8,
- *     not silver. --info is desaturated to slate #647d96 and stays
- *     inside the info layer.
- *   On-gold text is #191204 (warm near-black from the site palette):
- *   white on #c9a227 would fail contrast.
+ * Light: white canvas, white cards on a neutral-50 sidebar, neutral-200
+ * hairlines, neutral-900 text, neutral-500 secondary text.
+ * Dark: neutral-950 canvas, neutral-900 cards, neutral-800 hairlines,
+ * neutral-50 text, neutral-400 secondary text.
+ * Charts step down the neutral ramp (900 → 400) with one slate series
+ * last, so rankings read as monochrome bar ladders.
  */
 :root {
-  --radius: 0.875rem;
+  --radius: 0.5rem;
   --app-header-height: 3rem;
   /* Static build-channel fallback consumed when JS hasn't booted yet. */
   --app-rev: '2k6e8r7p';
-  /* Auto starts with the browser font, including before JS applies the
-   * saved preference. Explicit Sans selects Public Sans in theme-presets.css. */
-  --font-ui-sans: sans-serif;
+  /* Default UI face: Public Sans (bundled) ahead of the system stack —
+   * a humanist grotesque in the same register as the marketplace
+   * reference. Explicit Font-axis choices still override this in
+   * theme-presets.css. */
+  --font-ui-sans:
+    'Public Sans Variable', 'Public Sans', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-body: var(--font-ui-sans);
-  --background: #faf7ef;
-  --foreground: #191204;
+  --background: #ffffff;
+  --foreground: #171717;
   --card: #ffffff;
-  --card-foreground: #191204;
+  --card-foreground: #171717;
   --popover: #ffffff;
-  --popover-foreground: #191204;
-  --primary: #c9a227;
-  --primary-foreground: #191204;
-  --secondary: #f2ead8;
-  --secondary-foreground: #191204;
-  --muted: #f2ead8;
-  --muted-foreground: #7d735c;
-  --accent: color-mix(in oklch, var(--primary) 12%, var(--background));
-  --accent-foreground: #191204;
-  --destructive: #c8102e;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.596 0.145 163.225);
   --success-foreground: oklch(0.985 0 0);
   --warning: oklch(0.681 0.162 75.834);
   --warning-foreground: oklch(0.145 0 0);
-  --info: oklch(0.588 0.158 241.966);
+  --info: oklch(0.554 0.046 257.417);
   --info-foreground: oklch(0.985 0 0);
-  --neutral: #a89c7d;
-  --neutral-foreground: #191204;
-  --border: #e6ddc6;
-  --input: #e6ddc6;
-  --ring: #c9a227;
-  --chart-1: #c9a227;
-  --chart-2: #a89c7d;
-  --chart-3: #7d735c;
-  --chart-4: #c8102e;
-  --chart-5: #3ecf6e;
-  --overview-accent-1: #c9a227;
-  --overview-accent-2: #a89c7d;
-  --overview-accent-3: #c8102e;
-  --sidebar: color-mix(in oklch, var(--foreground) 0.5%, var(--background));
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #c9a227;
-  --sidebar-primary-foreground: #191204;
-  --sidebar-accent: color-mix(in oklch, var(--primary) 12%, var(--background));
-  --sidebar-accent-foreground: #8a6d1c;
-  --sidebar-border: #e6ddc6;
-  --sidebar-ring: #c9a227;
-  --skeleton-base: #f2ead8;
-  --skeleton-highlight: #faf7ef;
+  --neutral: #a3a3a3;
+  --neutral-foreground: #171717;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a3a3a3;
+  --chart-1: #171717;
+  --chart-2: #525252;
+  --chart-3: #737373;
+  --chart-4: #a3a3a3;
+  --chart-5: #94a3b8;
+  --overview-accent-1: #171717;
+  --overview-accent-2: #737373;
+  --overview-accent-3: #a3a3a3;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f0f0f0;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a3a3a3;
+  --skeleton-base: #f5f5f5;
+  --skeleton-highlight: #fafafa;
   --table-row: var(--background);
   --table-header: color-mix(
     in oklch,
@@ -220,50 +206,53 @@ For commercial licensing, please contact support@quantumnous.com
   /* Native controls follow the theme; Dark Reader also reads this to detect
      the built-in dark theme. */
   color-scheme: dark;
-  /* Nanhai black-gold dark: warm-black earth canvas, gold reserved
-     for emphasis. See the reskin note above :root. */
-  --background: #070604;
-  --foreground: #f2ead8;
-  --card: #12100b;
-  --card-foreground: #f2ead8;
-  --popover: #171309;
-  --popover-foreground: #f2ead8;
-  --primary: #c9a227;
-  --primary-foreground: #191204;
-  --secondary: #171309;
-  --secondary-foreground: #e8cf7a;
-  --muted: #12100b;
-  --muted-foreground: #a89c7d;
-  --accent: color-mix(in oklch, var(--primary) 14%, var(--background));
-  --accent-foreground: #f2ead8;
-  --destructive: #e5322d;
+  /* Neutral-950 canvas with neutral-900 raised surfaces and neutral-800
+     hairlines — see the reskin note above :root. */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #121212;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #fafafa;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
-  --success: #3ecf6e;
+  --success: oklch(0.696 0.17 162.48);
   --success-foreground: oklch(0.145 0 0);
   --warning: oklch(0.769 0.188 70.08);
   --warning-foreground: oklch(0.145 0 0);
-  --info: #647d96;
+  --info: oklch(0.704 0.04 256.788);
   --info-foreground: oklch(0.145 0 0);
-  --neutral: #7d735c;
-  --neutral-foreground: #f2ead8;
-  --border: #2a2317;
-  --input: #3a2f1a;
-  --ring: #c9a227;
-  --chart-1: #c9a227;
-  --chart-2: #e8cf7a;
-  --chart-3: #a89c7d;
-  --chart-4: #c8102e;
-  --chart-5: #3ecf6e;
-  --sidebar: #0d0a06;
-  --sidebar-foreground: #f2ead8;
-  --sidebar-primary: #c9a227;
-  --sidebar-primary-foreground: #191204;
-  --sidebar-accent: color-mix(in oklch, var(--primary) 14%, var(--background));
-  --sidebar-accent-foreground: #e8cf7a;
-  --sidebar-border: #2a2317;
-  --sidebar-ring: #c9a227;
-  --skeleton-base: #12100b;
-  --skeleton-highlight: #171309;
+  --neutral: #525252;
+  --neutral-foreground: #fafafa;
+  --border: #262626;
+  --input: #333333;
+  --ring: #737373;
+  --chart-1: #fafafa;
+  --chart-2: #d4d4d4;
+  --chart-3: #a3a3a3;
+  --chart-4: #737373;
+  --chart-5: #94a3b8;
+  --overview-accent-1: #fafafa;
+  --overview-accent-2: #a3a3a3;
+  --overview-accent-3: #737373;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #171717;
+  --sidebar-accent: #1f1f1f;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #262626;
+  --sidebar-ring: #737373;
+  --skeleton-base: #171717;
+  --skeleton-highlight: #262626;
   --table-row: var(--background);
   --table-header: color-mix(in oklch, var(--foreground) 6%, var(--background));
   --table-header-hover: color-mix(
