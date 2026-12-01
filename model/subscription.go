@@ -36,6 +36,7 @@ const (
 var (
 	ErrSubscriptionOrderNotFound      = errors.New("subscription order not found")
 	ErrSubscriptionOrderStatusInvalid = errors.New("subscription order status invalid")
+	ErrSubscriptionAmountMismatch     = errors.New("subscription amount mismatch")
 )
 
 const (
@@ -578,7 +579,7 @@ func refreshSubscriptionUserGroupCache(userId int, operation string) {
 // Complete a subscription order (idempotent). Creates a UserSubscription snapshot from the plan.
 // expectedPaymentProvider guards against cross-gateway callback attacks (empty skips the check).
 // actualPaymentMethod updates the order's PaymentMethod to reflect the real payment type used (empty skips update).
-func CompleteSubscriptionOrder(tradeNo string, providerPayload string, expectedPaymentProvider string, actualPaymentMethod string) error {
+func CompleteSubscriptionOrder(tradeNo string, providerPayload string, expectedPaymentProvider string, actualPaymentMethod string, paidMoney string) error {
 	if tradeNo == "" {
 		return errors.New("tradeNo is empty")
 	}
@@ -604,6 +605,16 @@ func CompleteSubscriptionOrder(tradeNo string, providerPayload string, expectedP
 		}
 		if order.Status != common.TopUpStatusPending {
 			return ErrSubscriptionOrderStatusInvalid
+		}
+		// 易支付路径的金额校验：回调实付金额必须与订单金额一致（容差 0.01），
+		// 验签证明不了金额。其他支付商不走此参数（paidMoney 为空且不校验）。
+		if expectedPaymentProvider == PaymentProviderEpay {
+			paidDec, parseErr := decimal.NewFromString(paidMoney)
+			if parseErr != nil || paidDec.LessThanOrEqual(decimal.Zero) ||
+				paidDec.Sub(decimal.NewFromFloat(order.Money)).Abs().GreaterThan(decimal.NewFromFloat(0.01)) {
+				common.SysError(common.LogText("epay subscription amount mismatch trade_no=%s order_money=%.2f callback_money=%q", order.TradeNo, order.Money, paidMoney))
+				return ErrSubscriptionAmountMismatch
+			}
 		}
 		plan, err := GetSubscriptionPlanById(order.PlanId)
 		if err != nil {
