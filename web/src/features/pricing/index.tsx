@@ -26,7 +26,8 @@ import {
   LoadingSkeleton,
   EmptyState,
   SearchBar,
-  PricingTable,
+  MarketTable,
+  MarketOverviewBar,
   PricingSidebar,
   PricingToolbar,
   ModelCardGrid,
@@ -34,6 +35,7 @@ import {
 } from './components'
 import { EXCLUDED_GROUPS, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
+import { useMarketData } from './hooks/use-market-data'
 import { usePricingData } from './hooks/use-pricing-data'
 
 export function Pricing() {
@@ -53,6 +55,8 @@ export function Pricing() {
     priceRate,
     usdExchangeRate,
   } = usePricingData()
+
+  const marketData = useMarketData()
 
   const {
     searchInput,
@@ -136,8 +140,10 @@ export function Pricing() {
     }
 
     return (
-      <PricingTable
+      <MarketTable
         models={filteredModels}
+        perfByModel={marketData.perfByModel}
+        growthByModel={marketData.growthByModel}
         priceRate={priceRate}
         usdExchangeRate={usdExchangeRate}
         tokenUnit={tokenUnit}
@@ -179,7 +185,7 @@ export function Pricing() {
         <PageTransition className='relative mx-auto w-full max-w-[1800px] px-3 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10 xl:px-8'>
           <header className='mx-auto mb-5 max-w-3xl pt-5 text-center sm:mb-10 sm:pt-10'>
             <h1 className='text-[clamp(2rem,5.5vw,3.5rem)] leading-[1.15] font-bold tracking-tight'>
-              {t('Model Square')}
+              {t('Model Market')}
             </h1>
             <p className='text-muted-foreground/80 mt-3 text-sm sm:mt-4 sm:text-base'>
               {t('This site currently has {{count}} models enabled', {
@@ -201,6 +207,14 @@ export function Pricing() {
               className='mx-auto mt-4 max-w-2xl sm:mt-6'
             />
           </header>
+
+          <div className='mb-4 sm:mb-6'>
+            <MarketOverviewBar
+              modelCount={models?.length || 0}
+              vendorCount={vendors?.length || 0}
+              totals={marketData.totals}
+            />
+          </div>
 
           <div className='grid gap-4 xl:grid-cols-[280px_minmax(0,1fr)]'>
             <PricingSidebar

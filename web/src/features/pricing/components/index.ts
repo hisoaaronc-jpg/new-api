@@ -29,3 +29,5 @@ export {
   ModelDetailsDrawer,
 } from './model-details'
 export { PricingTable } from './pricing-table'
+export { MarketTable } from './market-table'
+export { MarketOverviewBar } from './market-overview-bar'

@@ -17,4 +17,5 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 export { useFilters } from './use-filters'
+export { useMarketData } from './use-market-data'
 export { usePricingData } from './use-pricing-data'
