@@ -7812,6 +7812,22 @@
     "Credit scores are computed from the last 7 days of fulfillment data. Only the public alias may be shown to customers.": "信用分基于最近 7 天的履约数据计算。面向客户时只能展示公开别名。",
     "{{client}} client / {{rate}} rate limit / {{server}} server / {{network}} network / {{unknown}} unknown": "{{client}} 客户端 / {{rate}} 限流 / {{server}} 服务端 / {{network}} 网络 / {{unknown}} 未知",
     "e.g., Premium Line A": "例如：优质线路 A",
-    "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown.": "展示给客户的公开名称，出现在该渠道的供应商评级旁。渠道真实名称绝不对外展示。"
+    "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown.": "展示给客户的公开名称，出现在该渠道的供应商评级旁。渠道真实名称绝不对外展示。",
+    "Nanhai Data Port · Token Exchange": "南海数港 · 词元交易所",
+    "Live model markets, verified supplier credit, and task-based token packages.": "实时行情、经核验的供应商信用评级、按任务定制的词元套餐。",
+    "Enter Console": "进入控制台",
+    "Supplier": "供应商",
+    "Credit scores are computed from live traffic: success rate, latency, stability and error mix.": "信用分由真实流量计算：成功率、延迟、稳定性与错误构成。",
+    "Supplier ratings are published once a line accumulates enough live traffic.": "供应商评级将在一条线路积累足够真实流量后发布。",
+    "last {{days}} days": "近 {{days}} 天",
+    "Task Packages": "任务套餐",
+    "Token packages built around the job to be done, not raw usage.": "按要完成的任务打包的词元套餐，而不是裸卖用量。",
+    "Coming soon": "即将上线",
+    "Short Video Creation Package": "短视频创作套餐",
+    "Short-video production end to end: video generation, cover images, voice-over and storyboarding.": "短视频生产全流程：视频生成、封面图、配音口播与脚本分镜。",
+    "Coding Development Package": "编程开发套餐",
+    "Code generation, completion and review, long-context repository understanding and multi-model cross-checking.": "代码生成、补全与评审，长上下文仓库理解与多模型交叉验证。",
+    "Office Essentials Package": "办公通用套餐",
+    "Copywriting, translation, summarization, customer-service Q&A and knowledge-base embeddings.": "文案、翻译、总结、客服问答与知识库向量化。"
   }
 }

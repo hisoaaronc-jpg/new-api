@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { api } from '@/lib/api'
 
-import type { PricingData } from './types'
+import type { PricingData, PublicRatingsData } from './types'
 
 // ----------------------------------------------------------------------------
 // Pricing APIs
@@ -27,5 +27,12 @@ import type { PricingData } from './types'
 // Get model pricing data
 export async function getPricing(): Promise<PricingData> {
   const res = await api.get('/api/pricing')
+  return res.data
+}
+
+// Get public supplier ratings for the anonymous storefront. Only aliased,
+// sufficiently sampled supplier lines are returned by the backend.
+export async function getPublicRatings(): Promise<PublicRatingsData> {
+  const res = await api.get('/api/rating/public')
   return res.data
 }

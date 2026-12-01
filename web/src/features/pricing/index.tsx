@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
 import { PageTransition } from '@/components/page-transition'
+import { useAuthStore } from '@/stores/auth-store'
 
 import {
   LoadingSkeleton,
@@ -28,6 +29,9 @@ import {
   SearchBar,
   MarketTable,
   MarketOverviewBar,
+  ExchangeHero,
+  PublicRatings,
+  TaskPackages,
   PricingSidebar,
   PricingToolbar,
   ModelCardGrid,
@@ -40,6 +44,7 @@ import { usePricingData } from './hooks/use-pricing-data'
 
 export function Pricing() {
   const { t } = useTranslation()
+  const user = useAuthStore((state) => state.auth.user)
   const [selectedModelName, setSelectedModelName] = useState<string | null>(
     null
   )
@@ -183,6 +188,8 @@ export function Pricing() {
           }}
         />
         <PageTransition className='relative mx-auto w-full max-w-[1800px] px-3 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10 xl:px-8'>
+          {!user && <ExchangeHero />}
+
           <header className='mx-auto mb-5 max-w-3xl pt-5 text-center sm:mb-10 sm:pt-10'>
             <h1 className='text-[clamp(2rem,5.5vw,3.5rem)] leading-[1.15] font-bold tracking-tight'>
               {t('Model Market')}
@@ -272,6 +279,11 @@ export function Pricing() {
 
               {renderPricingContent()}
             </main>
+          </div>
+
+          <div className='mt-10 space-y-10 sm:mt-14 sm:space-y-12'>
+            <PublicRatings />
+            <TaskPackages />
           </div>
 
           {selectedModel && (

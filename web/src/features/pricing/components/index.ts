@@ -31,3 +31,6 @@ export {
 export { PricingTable } from './pricing-table'
 export { MarketTable } from './market-table'
 export { MarketOverviewBar } from './market-overview-bar'
+export { ExchangeHero } from './exchange-hero'
+export { PublicRatings } from './public-ratings'
+export { TaskPackages } from './task-packages'

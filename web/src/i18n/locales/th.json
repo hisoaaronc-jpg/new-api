@@ -306,6 +306,22 @@
     "Stream": "สตรีม",
     "Artifacts": "อาร์ติแฟกต์",
     "Operation": "การดำเนินการ",
-    "Start Time": "เวลาเริ่มต้น"
+    "Start Time": "เวลาเริ่มต้น",
+    "Nanhai Data Port · Token Exchange": "Nanhai Data Port · Token Exchange",
+    "Live model markets, verified supplier credit, and task-based token packages.": "ตลาดโมเดลแบบเรียลไทม์ คะแนนเครดิตผู้ให้บริการที่ผ่านการตรวจสอบ และแพ็กเกจโทเคนตามงาน",
+    "Enter Console": "เข้าสู่คอนโซล",
+    "Supplier": "ผู้ให้บริการ",
+    "Credit scores are computed from live traffic: success rate, latency, stability and error mix.": "คะแนนเครดิตคำนวณจากปริมาณการใช้งานจริง: อัตราความสำเร็จ ความหน่วง ความเสถียร และสัดส่วนข้อผิดพลาด",
+    "Supplier ratings are published once a line accumulates enough live traffic.": "คะแนนผู้ให้บริการจะเผยแพร่เมื่อสายบริการมีปริมาณการใช้งานจริงเพียงพอ",
+    "last {{days}} days": "{{days}} วันที่ผ่านมา",
+    "Task Packages": "แพ็กเกจงาน",
+    "Token packages built around the job to be done, not raw usage.": "แพ็กเกจโทเคนที่ออกแบบตามงานที่ต้องทำ ไม่ใช่ขายตามปริมาณการใช้ดิบ",
+    "Coming soon": "เร็วๆ นี้",
+    "Short Video Creation Package": "แพ็กเกจสร้างวิดีโอสั้น",
+    "Short-video production end to end: video generation, cover images, voice-over and storyboarding.": "ผลิตวิดีโอสั้นครบวงจร: สร้างวิดีโอ ภาพปก พากย์เสียง และสตอรีบอร์ด",
+    "Coding Development Package": "แพ็กเกจพัฒนาซอฟต์แวร์",
+    "Code generation, completion and review, long-context repository understanding and multi-model cross-checking.": "สร้างโค้ด เติมโค้ด รีวิวโค้ด เข้าใจโค้ดเบสขนาดใหญ่ และตรวจสอบข้ามโมเดล",
+    "Office Essentials Package": "แพ็กเกจงานสำนักงาน",
+    "Copywriting, translation, summarization, customer-service Q&A and knowledge-base embeddings.": "เขียนข้อความ แปล สรุป ตอบคำถามลูกค้า และฝังข้อมูลคลังความรู้"
   }
 }

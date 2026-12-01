@@ -134,6 +134,25 @@ export type PricingData = {
   auto_groups: string[]
 }
 
+// Public storefront view of one supplier line's credit standing. The alias
+// is the only identity the backend exposes; there is deliberately no
+// channel id, name, or upstream field in this shape.
+export type PublicChannelRating = {
+  alias: string
+  credit_score: number
+  grade: string
+  success_rate: number
+  avg_latency_ms: number
+  request_count: number
+  window_hours: number
+}
+
+export type PublicRatingsData = {
+  success: boolean
+  message?: string
+  data: PublicChannelRating[]
+}
+
 export type TokenUnit = 'M' | 'K'
 export type PriceType =
   | 'input'

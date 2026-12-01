@@ -220,3 +220,45 @@ func GetChannelRatings(windowHours int) ([]ChannelRating, error) {
 	})
 	return ratings, nil
 }
+
+// PublicChannelRating is the public view of one channel's credit standing.
+// It is the only channel representation an anonymous surface may ever see:
+// the public alias is the channel's sole identity here, and the struct
+// deliberately has no channel id, real name, status, or any upstream field,
+// so nothing about the supply side can leak through this payload.
+type PublicChannelRating struct {
+	Alias        string  `json:"alias"`
+	CreditScore  float64 `json:"credit_score"`
+	Grade        string  `json:"grade"`
+	SuccessRate  float64 `json:"success_rate"`
+	AvgLatencyMs int64   `json:"avg_latency_ms"`
+	RequestCount int64   `json:"request_count"`
+	WindowHours  int     `json:"window_hours"`
+}
+
+// GetPublicChannelRatings returns the public ratings list: only channels
+// that carry a public alias and earned a credit score in the window. A
+// non-nil CreditScore already implies the window sample met the minimum
+// request threshold, so unrated channels never appear here.
+func GetPublicChannelRatings(windowHours int) ([]PublicChannelRating, error) {
+	ratings, err := GetChannelRatings(windowHours)
+	if err != nil {
+		return nil, err
+	}
+	public := make([]PublicChannelRating, 0, len(ratings))
+	for _, rating := range ratings {
+		if rating.PublicAlias == "" || rating.CreditScore == nil {
+			continue
+		}
+		public = append(public, PublicChannelRating{
+			Alias:        rating.PublicAlias,
+			CreditScore:  *rating.CreditScore,
+			Grade:        rating.Grade,
+			SuccessRate:  rating.SuccessRate,
+			AvgLatencyMs: rating.AvgLatencyMs,
+			RequestCount: rating.RequestCount,
+			WindowHours:  rating.WindowHours,
+		})
+	}
+	return public, nil
+}

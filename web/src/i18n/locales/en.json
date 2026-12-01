@@ -7812,6 +7812,22 @@
     "Credit scores are computed from the last 7 days of fulfillment data. Only the public alias may be shown to customers.": "Credit scores are computed from the last 7 days of fulfillment data. Only the public alias may be shown to customers.",
     "{{client}} client / {{rate}} rate limit / {{server}} server / {{network}} network / {{unknown}} unknown": "{{client}} client / {{rate}} rate limit / {{server}} server / {{network}} network / {{unknown}} unknown",
     "e.g., Premium Line A": "e.g., Premium Line A",
-    "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown.": "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown."
+    "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown.": "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown.",
+    "Nanhai Data Port · Token Exchange": "Nanhai Data Port · Token Exchange",
+    "Live model markets, verified supplier credit, and task-based token packages.": "Live model markets, verified supplier credit, and task-based token packages.",
+    "Enter Console": "Enter Console",
+    "Supplier": "Supplier",
+    "Credit scores are computed from live traffic: success rate, latency, stability and error mix.": "Credit scores are computed from live traffic: success rate, latency, stability and error mix.",
+    "Supplier ratings are published once a line accumulates enough live traffic.": "Supplier ratings are published once a line accumulates enough live traffic.",
+    "last {{days}} days": "last {{days}} days",
+    "Task Packages": "Task Packages",
+    "Token packages built around the job to be done, not raw usage.": "Token packages built around the job to be done, not raw usage.",
+    "Coming soon": "Coming soon",
+    "Short Video Creation Package": "Short Video Creation Package",
+    "Short-video production end to end: video generation, cover images, voice-over and storyboarding.": "Short-video production end to end: video generation, cover images, voice-over and storyboarding.",
+    "Coding Development Package": "Coding Development Package",
+    "Code generation, completion and review, long-context repository understanding and multi-model cross-checking.": "Code generation, completion and review, long-context repository understanding and multi-model cross-checking.",
+    "Office Essentials Package": "Office Essentials Package",
+    "Copywriting, translation, summarization, customer-service Q&A and knowledge-base embeddings.": "Copywriting, translation, summarization, customer-service Q&A and knowledge-base embeddings."
   }
 }

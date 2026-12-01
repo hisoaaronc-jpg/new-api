@@ -221,3 +221,61 @@ func TestChannelPublicAliasMigration(t *testing.T) {
 		})
 	}
 }
+
+func TestGetPublicChannelRatings(t *testing.T) {
+	for _, dialect := range []string{"sqlite", "mysql", "postgres"} {
+		t.Run(dialect, func(t *testing.T) {
+			db := setupChannelRatingTestDB(t, dialect)
+			require.NoError(t, db.AutoMigrate(&Channel{}, &ChannelPerfMetric{}))
+
+			channels := []Channel{
+				{Name: "secret-line-alpha", Key: "k1", Status: 1, PublicAlias: "Premium Line A"},
+				{Name: "secret-line-beta", Key: "k2", Status: 1},
+				{Name: "secret-line-gamma", Key: "k3", Status: 1, PublicAlias: "Quiet Line C"},
+			}
+			require.NoError(t, db.Create(&channels).Error)
+
+			now := time.Now().Unix()
+			bucketTs := now - now%3600
+			// Alpha: aliased and well above the minimum sample -> listed.
+			require.NoError(t, UpsertChannelPerfMetric(&ChannelPerfMetric{
+				ChannelId: channels[0].Id, BucketTs: bucketTs,
+				RequestCount: 1000, SuccessCount: 1000, TotalLatencyMs: 500_000,
+			}))
+			// Beta: same traffic but no public alias -> never listed.
+			require.NoError(t, UpsertChannelPerfMetric(&ChannelPerfMetric{
+				ChannelId: channels[1].Id, BucketTs: bucketTs,
+				RequestCount: 1000, SuccessCount: 1000, TotalLatencyMs: 500_000,
+			}))
+			// Gamma: aliased but below the minimum sample -> not listed.
+			require.NoError(t, UpsertChannelPerfMetric(&ChannelPerfMetric{
+				ChannelId: channels[2].Id, BucketTs: bucketTs,
+				RequestCount: 10, SuccessCount: 10, TotalLatencyMs: 5_000,
+			}))
+
+			public, err := GetPublicChannelRatings(24)
+			require.NoError(t, err)
+			require.Len(t, public, 1)
+			listed := public[0]
+			assert.Equal(t, "Premium Line A", listed.Alias)
+			assert.InDelta(t, 100, listed.CreditScore, 0.001)
+			assert.Equal(t, "S", listed.Grade)
+			assert.InDelta(t, 100, listed.SuccessRate, 0.001)
+			assert.Equal(t, int64(500), listed.AvgLatencyMs)
+			assert.Equal(t, int64(1000), listed.RequestCount)
+			assert.Equal(t, 24, listed.WindowHours)
+
+			// The serialized payload must carry no supply-side identity:
+			// no real channel names, no ids, no keys, no upstream fields.
+			payload, err := common.Marshal(public)
+			require.NoError(t, err)
+			for _, leaked := range []string{
+				"secret-line", "channel_id", "channel_name", "base_url",
+				"\"key\"", "status",
+			} {
+				assert.NotContains(t, string(payload), leaked)
+			}
+			assert.Contains(t, string(payload), `"alias":"Premium Line A"`)
+		})
+	}
+}
