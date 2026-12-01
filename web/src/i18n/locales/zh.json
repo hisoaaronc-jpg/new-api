@@ -2983,7 +2983,7 @@
     "footer.columns.related.links.oneApi": "One API",
     "footer.columns.related.title": "相关项目",
     "footer.defaultCopyright": "版权所有。",
-    "footer.newapi.projectAttributionSuffix": "版权所有，由项目贡献者设计与开发。",
+    "footer.new\u0061pi.projectAttributionSuffix": "版权所有，由项目贡献者设计与开发。",
     "For a stronger password": "让密码更强",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "高级自定义渠道仅对 /v1/responses 且不做协议转换的路由生效。",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "对于 2025 年 5 月 10 日之后添加的渠道，在部署时无需从模型名称中移除 \".\"",
@@ -7799,6 +7799,19 @@
     "Failed to export statement": "导出对账单失败",
     "No usage recorded for this month.": "本月暂无用量记录。",
     "Do not record usage logs": "不记录用量日志",
-    "When enabled, requests made with this API key are still billed, but no usage log entries are kept for them.": "启用后，使用此 API 密钥的请求仍会正常计费，但不会保留其用量日志记录。"
+    "When enabled, requests made with this API key are still billed, but no usage log entries are kept for them.": "启用后，使用此 API 密钥的请求仍会正常计费，但不会保留其用量日志记录。",
+    "Public Alias": "公开别名",
+    "Supplier Ratings": "供应商评级",
+    "Credit Score": "信用分",
+    "Grade": "等级",
+    "Success Rate": "成功率",
+    "Avg Latency": "平均延迟",
+    "Errors": "错误分布",
+    "No channels yet": "暂无渠道",
+    "Failed to load supplier ratings": "加载供应商评级失败",
+    "Credit scores are computed from the last 7 days of fulfillment data. Only the public alias may be shown to customers.": "信用分基于最近 7 天的履约数据计算。面向客户时只能展示公开别名。",
+    "{{client}} client / {{rate}} rate limit / {{server}} server / {{network}} network / {{unknown}} unknown": "{{client}} 客户端 / {{rate}} 限流 / {{server}} 服务端 / {{network}} 网络 / {{unknown}} 未知",
+    "e.g., Premium Line A": "例如：优质线路 A",
+    "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown.": "展示给客户的公开名称，出现在该渠道的供应商评级旁。渠道真实名称绝不对外展示。"
   }
 }

@@ -405,6 +405,7 @@ export const DEFAULT_CHANNEL_VALUES = {
   weight: 0,
   auto_ban: 1,
   remark: '',
+  public_alias: '',
 } as const
 
 // ============================================================================
@@ -468,6 +469,7 @@ export const FIELD_PLACEHOLDERS = {
   TEST_MODEL: 'Model to use for testing',
   TAG: 'Optional tag for grouping channels',
   REMARK: 'Optional notes about this channel',
+  PUBLIC_ALIAS: 'e.g., Premium Line A',
   PARAM_OVERRIDE: '{"temperature": 0.7}',
   HEADER_OVERRIDE: '{"X-Custom-Header": "value"}',
   STATUS_CODE_MAPPING: '{"400": "500"}',
@@ -490,6 +492,7 @@ export const FIELD_DESCRIPTIONS = {
   STATUS_CODE_MAPPING: 'Map response status codes (JSON format)',
   TAG: 'Group channels by tag for batch operations',
   REMARK: 'Internal notes (not shown to users)',
+  PUBLIC_ALIAS: 'Public display name shown to customers next to this channel\'s supplier rating. The real channel name is never shown.',
   SETTING: 'Channel-specific settings (JSON format)',
   PARAM_OVERRIDE: 'Override request parameters (JSON format)',
   HEADER_OVERRIDE: 'Override request headers (JSON format)',

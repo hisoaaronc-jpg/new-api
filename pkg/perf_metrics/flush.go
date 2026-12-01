@@ -18,7 +18,9 @@ func flushLoop() {
 			continue
 		}
 		flushCompletedBuckets()
+		flushChannelBuckets()
 		cleanupExpiredMetrics(setting.RetentionDays)
+		cleanupExpiredChannelMetrics(setting.RetentionDays)
 	}
 }
 

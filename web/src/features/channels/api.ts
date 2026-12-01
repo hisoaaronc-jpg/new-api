@@ -39,6 +39,7 @@ import type {
   Channel,
   ChannelBalanceResponse,
   ChannelOpsResponse,
+  GetChannelRatingsResponse,
   ChannelTestResponse,
   CopyChannelParams,
   CopyChannelResponse,
@@ -215,6 +216,21 @@ export async function getChannelOps(
     '/api/channel/ops',
     channelActionConfig({
       params: autoBan === undefined ? undefined : { auto_ban: autoBan },
+    })
+  )
+  return res.data
+}
+
+/**
+ * Get supplier credit ratings for all channels (admin only)
+ */
+export async function getChannelRatings(
+  hours?: number
+): Promise<GetChannelRatingsResponse> {
+  const res = await api.get(
+    '/api/channel/ratings',
+    channelActionConfig({
+      params: hours === undefined ? undefined : { hours },
     })
   )
   return res.data

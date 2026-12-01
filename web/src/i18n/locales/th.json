@@ -268,6 +268,19 @@
     "Unbind": "ยกเลิกการผูก",
     "Rankings": "อันดับ",
     "Channel": "ช่องทาง",
-    "Logs": "บันทึก"
+    "Logs": "บันทึก",
+    "Public Alias": "ชื่อสาธารณะ",
+    "Supplier Ratings": "คะแนนผู้ให้บริการ",
+    "Credit Score": "คะแนนเครดิต",
+    "Grade": "ระดับ",
+    "Success Rate": "อัตราสำเร็จ",
+    "Avg Latency": "ความหน่วงเฉลี่ย",
+    "Errors": "ข้อผิดพลาด",
+    "No channels yet": "ยังไม่มีช่องทาง",
+    "Failed to load supplier ratings": "โหลดคะแนนผู้ให้บริการไม่สำเร็จ",
+    "Credit scores are computed from the last 7 days of fulfillment data. Only the public alias may be shown to customers.": "คะแนนเครดิตคำนวณจากข้อมูลการให้บริการ 7 วันที่ผ่านมา แสดงต่อลูกค้าได้เฉพาะชื่อสาธารณะเท่านั้น",
+    "{{client}} client / {{rate}} rate limit / {{server}} server / {{network}} network / {{unknown}} unknown": "{{client}} ฝั่งลูกค้า / {{rate}} จำกัดอัตรา / {{server}} เซิร์ฟเวอร์ / {{network}} เครือข่าย / {{unknown}} ไม่ทราบ",
+    "e.g., Premium Line A": "เช่น Premium Line A",
+    "Public display name shown to customers next to this channel's supplier rating. The real channel name is never shown.": "ชื่อสาธารณะที่แสดงต่อลูกค้าคู่กับคะแนนผู้ให้บริการของช่องทางนี้ ชื่อช่องทางจริงจะไม่ถูกแสดง"
   }
 }

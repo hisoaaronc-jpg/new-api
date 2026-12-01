@@ -62,6 +62,7 @@ function channel(name: string): Channel {
     used_quota: 0,
     other_info: '',
     remark: '',
+    public_alias: '',
     max_input_tokens: 0,
     channel_info: {
       is_multi_key: false,

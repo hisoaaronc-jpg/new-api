@@ -2203,6 +2203,26 @@ export function ChannelMutateDrawer({
             </FormItem>
           )}
         />
+
+        <FormField
+          control={form.control}
+          name='public_alias'
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('Public Alias')}</FormLabel>
+              <FormControl>
+                <Input
+                  placeholder={t(FIELD_PLACEHOLDERS.PUBLIC_ALIAS)}
+                  {...field}
+                />
+              </FormControl>
+              <FormDescription>
+                {t(FIELD_DESCRIPTIONS.PUBLIC_ALIAS)}
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
       </div>
     </div>
   )

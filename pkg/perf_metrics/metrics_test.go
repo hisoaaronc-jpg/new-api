@@ -378,3 +378,23 @@ func TestPerformanceAggregationAndFlush(t *testing.T) {
 		})
 	}
 }
+
+func TestClassifyChannelError(t *testing.T) {
+	info := &relaycommon.RelayInfo{}
+	for _, tc := range []struct {
+		name string
+		err  *types.NewAPIError
+		want int
+	}{
+		{"upstream rate limit", types.InitOpenAIError("rate_limit_exceeded", 429), model.ChannelErrorRateLimit},
+		{"upstream bad request", types.InitOpenAIError("invalid_request_error", 400), model.ChannelErrorClient},
+		{"upstream auth failure", types.InitOpenAIError("invalid_api_key", 401), model.ChannelErrorClient},
+		{"upstream server error", types.InitOpenAIError("server_error", 503), model.ChannelErrorServer},
+		{"wrapped error keeps root status", types.NewErrorWithStatusCode(types.InitOpenAIError("overloaded_error", 529), types.ErrorCodeInvalidRequest, 400), model.ChannelErrorServer},
+		{"no upstream status is network", types.NewError(errors.New("connection refused"), types.ErrorCodeDoRequestFailed), model.ChannelErrorNetwork},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			assert.Equal(t, tc.want, classifyChannelError(info, tc.err))
+		})
+	}
+}

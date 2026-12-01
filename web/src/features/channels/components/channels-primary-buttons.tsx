@@ -29,6 +29,7 @@ import {
   ListChecks,
   RefreshCw,
   ArrowUpFromLine,
+  Star,
 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -68,6 +69,7 @@ import {
 } from '../lib'
 import type { ChannelSortBy } from '../types'
 import { ChannelSortControl } from './channel-priority-controls'
+import { SupplierRatingsDialog } from './dialogs/supplier-ratings-dialog'
 import { useChannels } from './channels-provider'
 
 const route = getRouteApi('/_authenticated/channels/')
@@ -89,6 +91,7 @@ export function ChannelsPrimaryButtons() {
   } = useChannels()
   const queryClient = useQueryClient()
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+  const [showRatingsDialog, setShowRatingsDialog] = useState(false)
   const [showConsistencyDialog, setShowConsistencyDialog] = useState(false)
   const [isRepairingConsistency, setIsRepairingConsistency] = useState(false)
   const currentUser = useAuthStore((s) => s.auth.user)
@@ -234,6 +237,17 @@ export function ChannelsPrimaryButtons() {
               </DropdownMenuShortcut>
             </DropdownMenuItem>
 
+            <DropdownMenuItem
+              onClick={() => {
+                setShowRatingsDialog(true)
+              }}
+            >
+              {t('Supplier Ratings')}
+              <DropdownMenuShortcut>
+                <Star className='h-4 w-4' />
+              </DropdownMenuShortcut>
+            </DropdownMenuItem>
+
             <DropdownMenuSeparator />
 
             <DropdownMenuItem
@@ -289,6 +303,11 @@ export function ChannelsPrimaryButtons() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
+      <SupplierRatingsDialog
+        open={showRatingsDialog}
+        onOpenChange={setShowRatingsDialog}
+      />
 
       <ConfirmDialog
         open={showDeleteDialog}

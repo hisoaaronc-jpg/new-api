@@ -67,6 +67,14 @@ func RecordRelayResult(ctx context.Context, info *relaycommon.RelayInfo, apiErr 
 		OutputTokens: info.PerformanceOutputTokens,
 		GenerationMs: generationMs,
 	})
+	// Supplier-rating sample for the channel that ultimately served the
+	// relay; ignored outcomes (business rejections, cancellations) never
+	// reach this point, so they cannot damage a channel's credit.
+	if outcome == OutcomeFailure {
+		RecordChannelSample(info.GetChannelID(), false, latencyMs, classifyChannelError(info, apiErr))
+	} else {
+		RecordChannelSample(info.GetChannelID(), true, latencyMs, model.ChannelErrorNone)
+	}
 }
 
 // RecordTaskResult samples one async task exactly once, at its terminal
@@ -102,6 +110,13 @@ func RecordTaskResult(task *model.Task, result *relaycommon.TaskInfo) {
 		}
 	}
 	Record(sample)
+	// Async task outcomes carry no structured upstream status, so failures
+	// are bucketed as unknown rather than blamed on a specific error class.
+	channelErrorClass := model.ChannelErrorNone
+	if !sample.Success {
+		channelErrorClass = model.ChannelErrorUnknown
+	}
+	RecordChannelSample(task.ChannelId, sample.Success, sample.LatencyMs, channelErrorClass)
 }
 
 // Immediate failures are submit failures, which are not health samples.
@@ -120,6 +135,7 @@ func RecordImmediateTaskResult(info *relaycommon.RelayInfo, result *relaycommon.
 		sample.GenerationMs = sample.LatencyMs
 	}
 	Record(sample)
+	RecordChannelSample(info.GetChannelID(), true, sample.LatencyMs, model.ChannelErrorNone)
 }
 
 func Record(sample Sample) {

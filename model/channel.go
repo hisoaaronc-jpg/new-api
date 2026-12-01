@@ -55,6 +55,11 @@ type Channel struct {
 	ParamOverride     *string `json:"param_override" gorm:"type:text"`
 	HeaderOverride    *string `json:"header_override" gorm:"type:text"`
 	Remark            *string `json:"remark" gorm:"type:varchar(255)" validate:"max=255"`
+	// PublicAlias is the display name that may be shown to customers next to
+	// this channel's supplier rating (e.g. "Premium Line A"). It is the only
+	// channel identity a customer-facing surface may ever render; the real
+	// name, base URL and key stay admin-only. Empty means no public alias.
+	PublicAlias string `json:"public_alias" gorm:"type:varchar(128);default:''" validate:"max=128"`
 	// add after v0.8.5
 	ChannelInfo ChannelInfo `json:"channel_info" gorm:"type:json"`
 
@@ -656,6 +661,12 @@ func (channel *Channel) Update() error {
 	var err error
 	err = DB.Model(channel).Omit("key").Updates(channel).Error
 	if err != nil {
+		return err
+	}
+	// Struct updates skip zero values, so an alias cleared back to "" would
+	// silently survive; the only caller loads/submits the full channel, so
+	// writing the column explicitly is safe.
+	if err = DB.Model(channel).UpdateColumn("public_alias", channel.PublicAlias).Error; err != nil {
 		return err
 	}
 	defer BumpSyncTopic(SyncTopicChannels)

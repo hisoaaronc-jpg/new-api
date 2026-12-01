@@ -93,6 +93,7 @@ export const channelSchema = z.object({
   param_override: z.string().nullish(),
   header_override: z.string().nullish(),
   remark: z.string().default(''),
+  public_alias: z.string().default(''),
   max_input_tokens: z.number().default(0),
   channel_info: channelInfoSchema.default({
     is_multi_key: false,
@@ -407,6 +408,7 @@ export interface ChannelFormData {
   status_code_mapping?: string
   tag?: string
   remark?: string
+  public_alias?: string
   setting?: string
   param_override?: string
   header_override?: string
@@ -427,4 +429,33 @@ export interface AddChannelRequest {
   multi_key_mode?: 'random' | 'polling'
   batch_add_set_key_prefix_2_name?: boolean
   channel: Partial<Channel>
+}
+
+// ============================================================================
+// Supplier Ratings (admin only)
+// ============================================================================
+
+export interface ChannelRating {
+  channel_id: number
+  channel_name: string
+  public_alias: string
+  status: number
+  request_count: number
+  success_count: number
+  success_rate: number
+  avg_latency_ms: number
+  client_error_count: number
+  rate_limit_count: number
+  server_error_count: number
+  network_error_count: number
+  unknown_error_count: number
+  credit_score: number | null
+  grade: string
+  window_hours: number
+}
+
+export interface GetChannelRatingsResponse {
+  success: boolean
+  message?: string
+  data?: ChannelRating[]
 }
