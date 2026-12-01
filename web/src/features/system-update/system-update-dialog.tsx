@@ -16,14 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { lazy, Suspense, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Dialog } from '@/components/dialog'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
 import { formatTimestampToDate } from '@/lib/format'
 
 import { getSystemReleaseUrl, parseSystemVersion } from './releases'
@@ -32,11 +31,6 @@ import {
   type useSystemUpdate,
 } from './use-system-update'
 
-const ReleaseMarkdown = lazy(() =>
-  import('@/components/ui/markdown').then((module) => ({
-    default: module.Markdown,
-  }))
-)
 
 type SystemUpdateDialogProps = {
   open: boolean
@@ -173,19 +167,6 @@ export function SystemUpdateDialog(props: SystemUpdateDialogProps) {
           </AlertDescription>
         </Alert>
       )}
-      {props.open && release && (
-        <Suspense fallback={<Skeleton className='h-24 w-full' />}>
-          {release.body ? (
-            <ReleaseMarkdown baseUrl={releaseUrl ?? undefined}>
-              {release.body}
-            </ReleaseMarkdown>
-          ) : (
-            <p className='text-muted-foreground text-sm'>
-              {t('No release notes provided.')}
-            </p>
-          )}
-        </Suspense>
-      )}
-    </Dialog>
+      </Dialog>
   )
 }

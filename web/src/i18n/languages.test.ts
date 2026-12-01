@@ -22,22 +22,22 @@ import { convertDetectedLanguage } from './languages'
 
 describe('convertDetectedLanguage', () => {
   test('maps browser BCP-47 Chinese tags onto interface codes', () => {
-    expect(convertDetectedLanguage('zh-TW')).toBe('zhTW')
-    expect(convertDetectedLanguage('zh-HK')).toBe('zhTW')
-    expect(convertDetectedLanguage('zh-MO')).toBe('zhTW')
-    expect(convertDetectedLanguage('zh-Hant-TW')).toBe('zhTW')
+    expect(convertDetectedLanguage('zh-TW')).toBe('zhCN')
+    expect(convertDetectedLanguage('zh-HK')).toBe('zhCN')
+    expect(convertDetectedLanguage('zh-MO')).toBe('zhCN')
+    expect(convertDetectedLanguage('zh-Hant-TW')).toBe('zhCN')
     expect(convertDetectedLanguage('zh')).toBe('zhCN')
     expect(convertDetectedLanguage('zh-CN')).toBe('zhCN')
     expect(convertDetectedLanguage('zh-Hans')).toBe('zhCN')
   })
 
   test('keeps already-normalized interface codes stable (localStorage round-trip)', () => {
-    // i18next caches `zhTW`/`zhCN` (the supportedLngs codes) to localStorage,
-    // and the detector runs this converter on the cached value at every page
-    // load — if `zhTW` does not survive the round-trip, a user who picked
-    // Traditional Chinese is flipped to Simplified on the next load and the
-    // cache is overwritten, making the flip permanent.
-    expect(convertDetectedLanguage('zhTW')).toBe('zhTW')
+    // i18next caches the interface code to localStorage, and the detector
+    // runs this converter on the cached value at every page load. The
+    // interface ships zhCN/en/th only, so a legacy cached `zhTW` value
+    // normalizes onto Simplified Chinese instead of surviving as its own
+    // language.
+    expect(convertDetectedLanguage('zhTW')).toBe('zhCN')
     expect(convertDetectedLanguage('zhCN')).toBe('zhCN')
   })
 
