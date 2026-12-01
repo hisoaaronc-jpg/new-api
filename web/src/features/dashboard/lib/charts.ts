@@ -16,8 +16,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { dataScheme as vchartDefaultDataScheme } from '@visactor/vchart/esm/theme/color-scheme/builtin/default'
-
 import { MAX_CHART_TREND_POINTS } from '@/features/dashboard/constants'
 import type {
   QuotaDataItem,
@@ -39,15 +37,39 @@ type TooltipLineItem = {
   shapeSize?: number
 }
 
-export function getDashboardChartColors(domainLength: number): string[] {
-  const scheme =
-    vchartDefaultDataScheme.find(
-      (item) => !item.maxDomainLength || domainLength <= item.maxDomainLength
-    ) ?? vchartDefaultDataScheme.at(-1)
+const DASHBOARD_CHART_COLORS_10 = [
+  '#171717',
+  '#525252',
+  '#737373',
+  '#a3a3a3',
+  '#1f2937',
+  '#4b5563',
+  '#6b7280',
+  '#94a3b8',
+  '#27272a',
+  '#71717a',
+] as const
 
-  return (scheme?.scheme ?? []).filter(
-    (color): color is string => typeof color === 'string'
-  )
+const DASHBOARD_CHART_COLORS_20 = [
+  ...DASHBOARD_CHART_COLORS_10,
+  '#0a0a0a',
+  '#262626',
+  '#404040',
+  '#d4d4d4',
+  '#111827',
+  '#374151',
+  '#9ca3af',
+  '#3f3f46',
+  '#52525b',
+  '#a1a1aa',
+] as const
+
+export function getDashboardChartColors(domainLength: number): string[] {
+  return [
+    ...(domainLength <= 10
+      ? DASHBOARD_CHART_COLORS_10
+      : DASHBOARD_CHART_COLORS_20),
+  ]
 }
 
 function renderQuotaCompat(rawQuota: number, digits = 4): string {
@@ -273,7 +295,7 @@ export function processChartData(
   const modelColorRange = getDashboardChartColors(modelColorDomain.length)
   const otherColor = modelColorRange[modelColorDomain.indexOf(otherLabel)]
   const otherTooltipColor =
-    typeof otherColor === 'string' ? otherColor : '#FF8A00'
+    typeof otherColor === 'string' ? otherColor : '#737373'
   const modelColor = {
     type: 'ordinal',
     domain: modelColorDomain,
