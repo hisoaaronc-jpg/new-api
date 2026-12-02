@@ -18,10 +18,6 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useTranslation } from 'react-i18next'
 
-import {
-  formatLatency,
-  formatUptimePct,
-} from '@/features/performance-metrics/lib/format'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatCompactNumber, formatNumber } from '@/lib/format'
 
@@ -53,8 +49,10 @@ function MarketStatItem(props: MarketStat) {
 
 /**
  * Exchange-style overview strip for the market page. Catalogue counts come
- * from /api/pricing; the 24h aggregates come from /api/perf-metrics/summary
- * and are only rendered when that endpoint actually reported them.
+ * from /api/pricing; the 24h request total comes from
+ * /api/perf-metrics/summary and is only rendered when that endpoint actually
+ * reported it. Aggregate success rate and latency are intentionally not
+ * shown here; per-model figures live in the market table.
  */
 export function MarketOverviewBar(props: MarketOverviewBarProps) {
   const { t, i18n } = useTranslation()
@@ -78,25 +76,13 @@ export function MarketOverviewBar(props: MarketOverviewBarProps) {
       value: formatCompactNumber(totals.requestCount, locale),
     })
   }
-  if (totals.avgSuccessRate != null) {
-    stats.push({
-      label: t('Avg success rate (24h)'),
-      value: formatUptimePct(totals.avgSuccessRate),
-    })
-  }
-  if (totals.avgLatencyMs != null) {
-    stats.push({
-      label: t('Avg latency (24h)'),
-      value: formatLatency(totals.avgLatencyMs),
-    })
-  }
 
   return (
     <section
       aria-label={t('Market overview')}
       className='bg-card/60 overflow-hidden rounded-xl border'
     >
-      <dl className='grid grid-cols-2 divide-x sm:grid-cols-3 lg:grid-cols-5'>
+      <dl className='grid grid-cols-2 divide-x sm:grid-cols-3'>
         {stats.map((stat) => (
           <MarketStatItem key={stat.label} {...stat} />
         ))}

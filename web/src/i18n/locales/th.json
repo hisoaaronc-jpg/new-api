@@ -7,8 +7,6 @@
     "Authentication": "การยืนยันตัวตน",
     "Authenticator code": "รหัสจากแอปยืนยันตัวตน",
     "Authenticator code or backup code": "รหัสจากแอปยืนยันตัวตนหรือรหัสสำรอง",
-    "Avg latency (24h)": "เวลาแฝงเฉลี่ย (24 ชม.)",
-    "Avg success rate (24h)": "อัตราสำเร็จเฉลี่ย (24 ชม.)",
     "Back to login": "กลับไปหน้าเข้าสู่ระบบ",
     "Billing & Payment": "การเรียกเก็บเงินและการชำระเงิน",
     "Binding your {{provider}} account": "กำลังผูกบัญชี {{provider}} ของคุณ",

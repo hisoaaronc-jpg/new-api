@@ -95,19 +95,17 @@ describe('buildPerfByModel', () => {
 })
 
 describe('computeMarketTotals', () => {
-  test('sums reported request counts and reuses the summary aggregates', () => {
+  test('sums reported request counts and counts active models', () => {
     expect(computeMarketTotals(perfPayload)).toEqual({
       requestCount: 1500,
       activeModelCount: 2,
-      avgSuccessRate: 97.5,
-      avgLatencyMs: 800,
     })
   })
 
   test('leaves the request total null when no model reported a count', () => {
     const totals = computeMarketTotals({ models: [] })
     expect(totals.requestCount).toBeNull()
-    expect(totals.avgSuccessRate).toBeNull()
+    expect(totals.activeModelCount).toBe(0)
   })
 })
 

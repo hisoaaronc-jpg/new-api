@@ -49,8 +49,6 @@ export type MarketTotals = {
   requestCount: number | null
   /** Models with at least one request in the window. */
   activeModelCount: number
-  avgSuccessRate: number | null
-  avgLatencyMs: number | null
 }
 
 type PerfSummaryPayload = PerfSummaryAllData['data'] | undefined
@@ -125,8 +123,6 @@ export function computeMarketTotals(data: PerfSummaryPayload): MarketTotals {
   return {
     requestCount,
     activeModelCount,
-    avgSuccessRate: finiteOrUndefined(data?.summary?.success_rate) ?? null,
-    avgLatencyMs: finiteOrUndefined(data?.summary?.avg_latency_ms) ?? null,
   }
 }
 
