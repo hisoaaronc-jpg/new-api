@@ -55,12 +55,18 @@ function normalizeViewMode(value: unknown): ViewMode {
 
 export function useFilters(models: PricingModel[]) {
   // PricingContent is shared by the /pricing route and the home route (/).
-  // Binding to the pricing route's search params in the default strict mode
-  // throws when this hook renders outside /pricing, which crashed the home
-  // page into the root error boundary before any pricing request fired.
-  // strict:false returns undefined off the pricing route instead, and the
-  // filters fall back to their defaults there.
-  const search = useSearch({ from: '/pricing/', strict: false })
+  // Binding to the pricing route's search params throws the router's
+  // missing-match invariant when this hook renders outside /pricing, which
+  // crashed the home page into the root error boundary before any pricing
+  // request fired. In this router build that invariant is governed by
+  // shouldThrow, not strict: shouldThrow:false makes useSearch return
+  // undefined off the pricing route instead, and the filters fall back to
+  // their defaults there.
+  const search = useSearch({
+    from: '/pricing/',
+    strict: false,
+    shouldThrow: false,
+  })
   const [filterState, setFilterState] = useState<FilterState>(() => ({
     search: search?.search,
     sort: search?.sort,
