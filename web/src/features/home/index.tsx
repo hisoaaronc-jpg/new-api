@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { PublicLayout } from '@/components/layout'
+import { Footer } from '@/components/layout/components/footer'
 import { PricingContent } from '@/features/pricing/components/pricing-content'
 
 /**
@@ -26,15 +27,12 @@ import { PricingContent } from '@/features/pricing/components/pricing-content'
  * and signed-in visitors land on the exchange, not a separate landing
  * page. Server-configured custom home content is intentionally no longer
  * rendered here; the storefront is the home page.
- *
- * DIAGNOSTIC: Footer temporarily not rendered while bisecting the home
- * page error-boundary crash (it is the only subtree the home route renders
- * that /pricing does not).
  */
 export function Home() {
   return (
     <PublicLayout showMainContainer={false}>
       <PricingContent />
+      <Footer />
     </PublicLayout>
   )
 }
