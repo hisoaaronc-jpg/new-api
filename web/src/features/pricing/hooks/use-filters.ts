@@ -54,18 +54,24 @@ function normalizeViewMode(value: unknown): ViewMode {
 }
 
 export function useFilters(models: PricingModel[]) {
-  const search = useSearch({ from: '/pricing/' })
+  // PricingContent is shared by the /pricing route and the home route (/).
+  // Binding to the pricing route's search params in the default strict mode
+  // throws when this hook renders outside /pricing, which crashed the home
+  // page into the root error boundary before any pricing request fired.
+  // strict:false returns undefined off the pricing route instead, and the
+  // filters fall back to their defaults there.
+  const search = useSearch({ from: '/pricing/', strict: false })
   const [filterState, setFilterState] = useState<FilterState>(() => ({
-    search: search.search,
-    sort: search.sort,
-    vendor: search.vendor,
-    group: search.group,
-    quotaType: search.quotaType,
-    endpointType: search.endpointType,
-    tag: search.tag,
-    tokenUnit: search.tokenUnit,
-    view: search.view,
-    rechargePrice: search.rechargePrice,
+    search: search?.search,
+    sort: search?.sort,
+    vendor: search?.vendor,
+    group: search?.group,
+    quotaType: search?.quotaType,
+    endpointType: search?.endpointType,
+    tag: search?.tag,
+    tokenUnit: search?.tokenUnit,
+    view: search?.view,
+    rechargePrice: search?.rechargePrice,
   }))
 
   const searchInput = filterState.search || ''
